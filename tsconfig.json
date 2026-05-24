@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "NodeNext",
+    "moduleResolution": "nodenext",
+    "lib": ["ES2020"],
+    "strict": true,
+    "outDir": "./ts/dist",
+    "rootDir": "./ts",
+    "declaration": true,
+    "sourceMap": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "types": ["jest", "node"]
+  },
+  "include": ["./ts/**/*"],
+  "exclude": ["node_modules", "./ts/dist"]
+}
