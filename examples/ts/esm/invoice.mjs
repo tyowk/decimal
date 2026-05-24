@@ -1,4 +1,4 @@
-import { Decimal, d, Decimal as Dec } from "@tyowk/decimal";
+import { Decimal, d, Decimal as Dec } from "ddecimal";
 
 const items = ["19.99", "5.50", "129.00"].map(d);
 const subtotal = Dec.sum(items);

@@ -1,55 +1,70 @@
 {
-    "name": "@tyowk/decimal",
-    "version": "1.0.0",
-    "description": "Fixed-point decimal arithmetic.",
-    "type": "module",
-    "main": "./ts/dist/cjs/decimal.js",
-    "types": "./ts/dist/decimal.d.ts",
-    "exports": {
-        ".": {
-            "types": "./ts/dist/decimal.d.ts",
-            "import": "./ts/dist/decimal.js",
-            "require": "./ts/dist/cjs/decimal.js"
-        }
+  "name": "ddecimal",
+  "version": "1.0.0",
+  "description": "Fixed-point decimal arithmetic for TypeScript and Go. Eliminates floating-point rounding errors.",
+  "type": "module",
+  "main": "./ts/dist/cjs/decimal.js",
+  "types": "./ts/dist/decimal.d.ts",
+  "exports": {
+    ".": {
+      "types": "./ts/dist/decimal.d.ts",
+      "import": "./ts/dist/decimal.js",
+      "require": "./ts/dist/cjs/decimal.js"
     },
-    "files": [
-        "ts/dist"
-    ],
-    "scripts": {
-        "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node -e \"require('fs').mkdirSync('ts/dist/cjs',{recursive:true}); require('fs').writeFileSync('ts/dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}\\n')\"",
-        "clean": "rm -rf ts/dist",
-        "typecheck": "tsc -p tsconfig.build.json --noEmit",
-        "prepublishOnly": "npm run build && npm test",
-        "prepare": "npm run build",
-        "test": "jest",
-        "test:ts": "jest",
-        "test:go": "cd go && go test ./...",
-        "test:all": "npm run test:ts && npm run test:go",
-        "format": "prettier --write 'ts/**/*.ts' '*.ts' '*.json'",
-        "format:check": "prettier --check 'ts/**/*.ts' '*.ts' '*.json'"
-    },
-    "devDependencies": {
-        "@types/jest": "^30.0.0",
-        "jest": "^30.4.2",
-        "prettier": "^3.8.3",
-        "ts-jest": "^29.4.11",
-        "typescript": "^6.0.3"
-    },
-    "license": "MIT",
-    "keywords": [
-        "decimal",
-        "arithmetic",
-        "fixed",
-        "point",
-        "float",
-        "int"
-    ],
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/tyowk/decimal.git"
-    },
-    "bugs": {
-        "url": "https://github.com/tyowk/decimal/issues"
-    },
-    "homepage": "https://github.com/tyowk/decimal"
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "ts/dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node -e \"require('fs').mkdirSync('ts/dist/cjs',{recursive:true}); require('fs').writeFileSync('ts/dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}\\n')\"",
+    "clean": "rm -rf ts/dist",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit",
+    "prepublishOnly": "npm run build && npm test",
+    "prepare": "npm run build",
+    "test": "jest",
+    "test:ts": "jest",
+    "test:go": "cd go && go test ./...",
+    "test:all": "npm run test:ts && npm run test:go",
+    "format": "prettier --write 'ts/**/*.ts' '*.ts' '*.json' '*.md'",
+    "format:check": "prettier --check 'ts/**/*.ts' '*.ts' '*.json' '*.md'"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "jest": "^30.4.2",
+    "prettier": "^3.8.3",
+    "ts-jest": "^29.4.11",
+    "typescript": "^6.0.3"
+  },
+  "author": {
+    "name": "Bagas Prastio",
+    "url": "https://github.com/tyowk"
+  },
+  "license": "MIT",
+  "keywords": [
+    "decimal",
+    "fixed-point",
+    "arithmetic",
+    "bigint",
+    "money",
+    "currency",
+    "precision",
+    "rounding",
+    "typescript",
+    "go"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tyowk/decimal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tyowk/decimal/issues"
+  },
+  "homepage": "https://github.com/tyowk/decimal"
 }

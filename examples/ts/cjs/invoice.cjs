@@ -1,4 +1,4 @@
-const { Decimal, d } = require("@tyowk/decimal");
+const { Decimal, d } = require("ddecimal");
 
 const items = ["19.99", "5.50", "129.00"].map(d);
 const subtotal = Decimal.sum(items);

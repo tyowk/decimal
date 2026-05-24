@@ -1,67 +1,76 @@
-# @tyowk/decimal
+# DDecimal
 
-Fixed-point decimal arithmetic for TypeScript and Go.
+Fixed-point decimal for TypeScript and Go. No floats, no surprises.
 
-Eliminates floating-point rounding errors by representing numbers as scaled integers (×100, 2 decimal places).
+```ts
+d("0.1").add(d("0.2")).toString(); // "0.30", not 0.30000000000000004
+```
+
+Numbers are stored as integers scaled by 100, two decimal places, deterministic rounding, works the same everywhere.
+
+## Install
+
+```sh
+npm install ddecimal
+```
 
 ## TypeScript
 
-```
-npm install @tyowk/decimal
-```
-
-### Usage
-
 ```ts
-import { Decimal, d } from "@tyowk/decimal";
+import { Decimal, d } from "ddecimal";
 
 const a = d("19.99");
 const b = d("5.50");
-const total = a.add(b);
-console.log(total.toString()); // "25.49"
+a.add(b).toString(); // "25.49"
 
-const tax = total.mul(d("0.10"));
-console.log(tax.toString()); // "2.55"
+const total = Decimal.sum(["19.99", "5.50", "129.00"].map(d));
+total.mul(d("0.10")).toString(); // "15.45"
+```
+
+Node >= 18. Works with both `import` and `require`.
+
+```js
+const { Decimal, d } = require("ddecimal");
 ```
 
 ### API
 
-| Method | Description |
-|--------|-------------|
-| `Decimal.zero()` | Create 0 |
-| `Decimal.fromInt(n)` | From bigint (e.g. `5n` → `"5.00"`) |
-| `Decimal.fromNumber(n)` | From number with rounding |
-| `Decimal.fromRaw(n)` | From raw scaled value (e.g. `199n` → `"1.99"`) |
-| `Decimal.parse(s)` | Parse string |
-| `d(s)` | Shortcut for `Decimal.parse()` |
-| `.add(o)` / `.sub(o)` | Addition / subtraction |
-| `.mul(o)` / `.div(o)` | Multiplication / division (banker's rounding) |
-| `.neg()` / `.abs()` | Negation / absolute value |
-| `.eq(o)` / `.gt(o)` / `.gte(o)` / `.lt(o)` / `.lte(o)` | Comparisons |
-| `.cmp(o)` | Returns `-1`, `0`, or `1` |
-| `.isZero()` / `.isPositive()` / `.isNegative()` | Sign checks |
-| `.toString()` | Formats as `"12.34"` |
-| `.toNumber()` | Convert to number (lossy) |
-| `.toBigInt()` | Truncate to integer bigint |
-| `.toJSON()` | String for JSON serialization |
-| `Decimal.sum(arr)` | Sum an array of Decimals |
-| `.clamp(min, max)` | Clamp within range |
-| `Decimal.max(a, b)` / `Decimal.min(a, b)` | Max / min |
+|                                             |                       |
+| ------------------------------------------- | --------------------- |
+| `Decimal.zero()`                            | `0.00`                |
+| `Decimal.fromInt(n)`                        | `5n` → `"5.00"`       |
+| `Decimal.fromNumber(n)`                     | rounds to 2 decimals  |
+| `Decimal.fromRaw(n)`                        | `199n` → `"1.99"`     |
+| `Decimal.parse(s)`                          | `"1.5"` → `"1.50"`    |
+| `d(s)`                                      | shorthand for `parse` |
+| `.add()` / `.sub()`                         | + / -                 |
+| `.mul()` / `.div()`                         | × / ÷ with rounding   |
+| `.neg()` / `.abs()`                         | sign                  |
+| `.eq()` `.gt()` `.gte()` `.lt()` `.lte()`   | comparisons           |
+| `.cmp()`                                    | -1 / 0 / 1            |
+| `.isZero()` `.isPositive()` `.isNegative()` | check sign            |
+| `.toString()`                               | `"12.34"`             |
+| `.toNumber()`                               | lossy                 |
+| `.toBigInt()`                               | truncates             |
+| `.toJSON()`                                 | `"12.34"`             |
+| `Decimal.sum(arr)`                          | total                 |
+| `.clamp(min, max)`                          | clamp                 |
+| `Decimal.max()` `Decimal.min()`             | min / max             |
 
 ## Go
 
 ```go
 import "github.com/tyowk/decimal/go"
-```
 
-### Usage
-
-```go
 a := decimal.MustParse("19.99")
 b := decimal.MustParse("5.50")
 total := a.Add(b)
 fmt.Println(total) // "25.49"
 ```
+
+## Why not float?
+
+Floating-point can't represent decimals like 0.1 exactly. For money, tax, or anywhere rounding matters, you need fixed-point. This library uses `bigint` (TS) / `int64` (Go) under the hood. fast, predictable, no hidden error.
 
 ## License
 
